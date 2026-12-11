@@ -87,6 +87,14 @@ struct bin_str _rl_color_indicator[] =
     { LEN_STR_PAIR ("\033[K") },        //  cl: clear to end of line
   };
 
+#if defined (COLOR_SUPPORT)
+/* _rl_parse_colors points entries of _rl_color_indicator into color_buf.
+   Keep a copy of the table as it was compiled in, so those entries can be
+   put back before color_buf is freed. */
+static struct bin_str default_color_indicator[C_CLR_TO_EOL + 1];
+static int default_color_indicator_saved;
+#endif
+
 /* Parse a string as part of the LS_COLORS variable; this may involve
    decoding all kinds of escape characters.  If equals_end is set an
    unescaped equal sign ends the string, otherwise only a : or \0
@@ -313,6 +321,20 @@ free_color_ext_list (void)
   _rl_color_ext_list = 0;  
 }
 
+/* Free everything we used to parse LS_COLORS and store the entries. */
+static void
+dispose_color_buf (void)
+{
+#if defined (COLOR_SUPPORT)
+  if (default_color_indicator_saved)
+    memcpy (_rl_color_indicator, default_color_indicator, sizeof (default_color_indicator));
+#endif
+
+  free (color_buf);
+  color_buf = 0;
+  free_color_ext_list ();
+}
+
 void _rl_parse_colors(void)
 {
 #if defined (COLOR_SUPPORT)
@@ -322,6 +344,14 @@ void _rl_parse_colors(void)
   int ind_no;			/* Indicator number */
   char label[3];		/* Indicator label */
   COLOR_EXT_TYPE *ext;		/* Extension we are working on */
+
+  /* Save a copy of the default value of _rl_color_indicator to restore on
+     $LS_COLORS parse failure. */
+  if (default_color_indicator_saved == 0)
+    {
+      memcpy (default_color_indicator, _rl_color_indicator, sizeof (default_color_indicator));
+      default_color_indicator_saved = 1;
+    }
 
   p = sh_get_env_value ("LS_COLORS");
   if (p == 0 || *p == '\0')
@@ -438,8 +468,7 @@ void _rl_parse_colors(void)
     {
 
       _rl_errmsg ("unparsable value for LS_COLORS environment variable");
-      free (color_buf);
-      free_color_ext_list ();      
+      dispose_color_buf ();
 
       _rl_colored_stats = 0;	/* can't have colored stats without colors */
       _rl_colored_completion_prefix = 0;	/* or colored prefixes */
@@ -460,8 +489,7 @@ rl_reparse_colors (void)
   if (v && color_buf && STREQ (v, color_buf))
     return;		/* no change */
 
-  free (color_buf);
-  free_color_ext_list ();
+  dispose_color_buf ();
 
   _rl_parse_colors ();
 }

@@ -2438,6 +2438,10 @@ dumb_update:
 	      newind = _rl_find_next_mbchar (new, newchars, 1, MB_FIND_NONZERO);
 	      oldind = _rl_find_next_mbchar (old, oldchars, 1, MB_FIND_NONZERO);
 
+	      /* If one of the lines ends, we're done. */
+	      if (newind == newchars || oldind == oldchars)
+		break;
+
 	      nls += newind - newchars;
 	      ols += oldind - oldchars;
 

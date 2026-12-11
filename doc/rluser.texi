@@ -383,6 +383,14 @@ environment variable @env{INPUTRC}.
 @end ifclear
 If that variable is unset, the default is @file{~/.inputrc}.
 If that file does not exist or cannot be read, Readline looks for
+@file{$XDG_CONFIG_HOME/readline/inputrc},
+as described by the XDG Base Directory Specification,
+or
+@file{~/.config/readline/inputrc}
+if
+@env{XDG_CONFIG_HOME}
+is unset or its value is not an absolute file name.
+If neither file exists or can be read, Readline looks for
 @file{/etc/inputrc}.
 @ifset BashFeatures
 The @w{@code{bind}} builtin command can also be used to set Readline

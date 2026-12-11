@@ -2,8 +2,8 @@ This is rluserman.info, produced by makeinfo version 7.2 from
 rluserman.texi.
 
 This manual describes the end user interface of the GNU Readline Library
-(version 8.3, 25 August 2025), a library which aids in the consistency
-of user interface across discrete programs which provide a command line
+(version 8.3, 11 December), a library which aids in the consistency of
+user interface across discrete programs which provide a command line
 interface.
 
    Copyright © 1988-2025 Free Software Foundation, Inc.
@@ -326,7 +326,11 @@ putting commands in an “inputrc” file, conventionally in their home
 directory.  The name of this file is taken from the value of the
 environment variable ‘INPUTRC’.  If that variable is unset, the default
 is ‘~/.inputrc’.  If that file does not exist or cannot be read,
-Readline looks for ‘/etc/inputrc’.
+Readline looks for ‘$XDG_CONFIG_HOME/readline/inputrc’, as described by
+the XDG Base Directory Specification, or ‘~/.config/readline/inputrc’ if
+‘XDG_CONFIG_HOME’ is unset or its value is not an absolute file name.
+If neither file exists or can be read, Readline looks for
+‘/etc/inputrc’.
 
    When a program that uses the Readline library starts up, Readline
 reads the init file and sets any variables and key bindings it contains.
@@ -1196,7 +1200,6 @@ File: rluserman.info,  Node: Commands For History,  Next: Commands For Text,  Pr
 
 ‘non-incremental-reverse-search-history (M-p)’
      Search backward starting at the current line and moving "up"
-
      through the history as necessary using a non-incremental search for
      a string supplied by the user.  The search string may match
      anywhere in a history line.
@@ -1206,6 +1209,20 @@ File: rluserman.info,  Node: Commands For History,  Next: Commands For Text,  Pr
      through the history as necessary using a non-incremental search for
      a string supplied by the user.  The search string may match
      anywhere in a history line.
+
+‘non-incremental-reverse-search-history-again ()’
+     Search backward starting at the current line and moving "up"
+     through the history as necessary using a non-incremental search for
+     the last non-incremental search string used.  If there is no
+     previous search string, this command returns an error.  The search
+     string may match anywhere in a history line.
+
+‘non-incremental-forward-search-history-again ()’
+     Search forward starting at the current line and moving "down"
+     through the history as necessary using a non-incremental search for
+     the last non-incremental search string used.  If there is no
+     previous search string, this command returns an error.  The search
+     string may match anywhere in a history line.
 
 ‘history-search-backward ()’
      Search backward through the history for the string of characters
@@ -1240,8 +1257,8 @@ File: rluserman.info,  Node: Commands For History,  Next: Commands For Text,  Pr
      previous command begin with word 0).  A negative argument inserts
      the Nth word from the end of the previous command.  Once the
      argument N is computed, this uses the history expansion facilities
-     to extract the Nth word, as if the ‘!N’ history expansion had been
-     specified.
+     to extract the Nth word, as if the ‘!!:N’ history expansion had
+     been specified.
 
 ‘yank-last-arg (M-. or M-_)’
      Insert last argument to the previous command (the last word of the
@@ -2145,30 +2162,30 @@ their use in free software.
 
 
 Tag Table:
-Node: Top905
-Node: Command Line Editing1427
-Node: Introduction and Notation2081
-Node: Readline Interaction4438
-Node: Readline Bare Essentials5631
-Node: Readline Movement Commands7444
-Node: Readline Killing Commands8445
-Node: Readline Arguments10473
-Node: Searching11568
-Node: Readline Init File13782
-Node: Readline Init File Syntax14980
-Node: Conditional Init Constructs41581
-Node: Sample Init File45971
-Node: Bindable Readline Commands49096
-Node: Commands For Moving50481
-Node: Commands For History52649
-Node: Commands For Text57993
-Node: Commands For Killing61839
-Node: Numeric Arguments64296
-Node: Commands For Completion65453
-Node: Keyboard Macros68737
-Node: Miscellaneous Commands69443
-Node: Readline vi Mode73775
-Node: GNU Free Documentation License74769
+Node: Top902
+Node: Command Line Editing1424
+Node: Introduction and Notation2078
+Node: Readline Interaction4435
+Node: Readline Bare Essentials5628
+Node: Readline Movement Commands7441
+Node: Readline Killing Commands8442
+Node: Readline Arguments10470
+Node: Searching11565
+Node: Readline Init File13779
+Node: Readline Init File Syntax15243
+Node: Conditional Init Constructs41844
+Node: Sample Init File46234
+Node: Bindable Readline Commands49359
+Node: Commands For Moving50744
+Node: Commands For History52912
+Node: Commands For Text59022
+Node: Commands For Killing62868
+Node: Numeric Arguments65325
+Node: Commands For Completion66482
+Node: Keyboard Macros69766
+Node: Miscellaneous Commands70472
+Node: Readline vi Mode74804
+Node: GNU Free Documentation License75798
 
 End Tag Table
 

@@ -1,9 +1,9 @@
 This is history.info, produced by makeinfo version 7.2 from
 history.texi.
 
-This document describes the GNU History library (version 8.3, 25 August
-2025), a programming tool that provides a consistent user interface for
-recalling lines of previously typed input.
+This document describes the GNU History library (version 8.3, 11
+December), a programming tool that provides a consistent user interface
+for recalling lines of previously typed input.
 
    Copyright © 1988-2025 Free Software Foundation, Inc.
 
@@ -1429,28 +1429,28 @@ Appendix C Function and Variable Index
 
 
 Tag Table:
-Node: Top846
-Node: Using History Interactively1491
-Node: History Interaction1999
-Node: Event Designators4713
-Node: Word Designators6215
-Node: Modifiers8610
-Node: Programming with GNU History10257
-Node: Introduction to History11000
-Node: History Storage12732
-Node: History Functions13912
-Node: Initializing History and State Management14901
-Node: History List Management15704
-Node: Information About the History List18135
-Node: Moving Around the History List19748
-Node: Searching the History List20828
-Node: Managing the History File22774
-Node: History Expansion25244
-Node: History Variables27217
-Node: History Programming Example31332
-Node: GNU Free Documentation License33986
-Node: Concept Index59161
-Node: Function and Variable Index59866
+Node: Top843
+Node: Using History Interactively1488
+Node: History Interaction1996
+Node: Event Designators4710
+Node: Word Designators6212
+Node: Modifiers8607
+Node: Programming with GNU History10254
+Node: Introduction to History10997
+Node: History Storage12729
+Node: History Functions13909
+Node: Initializing History and State Management14898
+Node: History List Management15701
+Node: Information About the History List18132
+Node: Moving Around the History List19745
+Node: Searching the History List20825
+Node: Managing the History File22771
+Node: History Expansion25241
+Node: History Variables27214
+Node: History Programming Example31329
+Node: GNU Free Documentation License33983
+Node: Concept Index59158
+Node: Function and Variable Index59863
 
 End Tag Table
 

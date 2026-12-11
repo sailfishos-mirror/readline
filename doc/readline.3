@@ -6,9 +6,9 @@
 .\"	Case Western Reserve University
 .\"	chet.ramey@case.edu
 .\"
-.\"	Last Change: Mon Aug 10 10:05:09 EDT 2026
+.\"	Last Change: Fri Dec 11 10:38:42 EST 2026
 .\"
-.TH READLINE 3 "2026 August 10" "GNU Readline 8.3"
+.TH READLINE 3 "2026 December 11" "GNU Readline 8.3"
 .\" Ensure this string is initialized to avoid groff warnings.
 .ds zX \" empty
 .\"
@@ -219,9 +219,16 @@ The name of this file is taken from the value of the
 .B INPUTRC
 environment variable.
 If that variable is unset, the default is
-.IR \*~/.inputrc .
-If that file  does not exist or cannot be read, \fBreadline\fP looks for
-.IR /etc/inputrc .
+.FN \*~/.inputrc .
+If that file does not exist or cannot be read, \fBreadline\fP looks for
+.FN $XDG_CONFIG_HOME/readline/inputrc ,
+or
+.FN \*~/.config/readline/inputrc
+if
+.B XDG_CONFIG_HOME
+is unset or its value is not an absolute file name.
+If neither file exists or can be read, \fBreadline\fP looks for
+.FN /etc/inputrc .
 When a program that uses the \fBreadline\fP library starts up,
 \fBreadline\fP reads the initialization file
 and sets the key bindings and variables found there,
@@ -1913,6 +1920,11 @@ VI Command Mode functions
 .TP
 .FN \*~/.inputrc
 Individual \fBreadline\fP initialization file
+.TP
+.FN $XDG_CONFIG_HOME/readline/inputrc
+Individual \fBreadline\fP initialization file, used if
+.FN \*~/.inputrc
+does not exist or cannot be read
 .PD
 .SH AUTHORS
 .MT bfox@\*:gnu\*:.org

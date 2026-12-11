@@ -1,8 +1,8 @@
 This is readline.info, produced by makeinfo version 7.2 from rlman.texi.
 
-This manual describes the GNU Readline Library (version 8.3, 25 August
-2025), a library which aids in the consistency of user interface across
-discrete programs which provide a command line interface.
+This manual describes the GNU Readline Library (version 8.3, 11
+December), a library which aids in the consistency of user interface
+across discrete programs which provide a command line interface.
 
    Copyright © 1988-2025 Free Software Foundation, Inc.
 
@@ -328,7 +328,11 @@ putting commands in an “inputrc” file, conventionally in their home
 directory.  The name of this file is taken from the value of the
 environment variable ‘INPUTRC’.  If that variable is unset, the default
 is ‘~/.inputrc’.  If that file does not exist or cannot be read,
-Readline looks for ‘/etc/inputrc’.
+Readline looks for ‘$XDG_CONFIG_HOME/readline/inputrc’, as described by
+the XDG Base Directory Specification, or ‘~/.config/readline/inputrc’ if
+‘XDG_CONFIG_HOME’ is unset or its value is not an absolute file name.
+If neither file exists or can be read, Readline looks for
+‘/etc/inputrc’.
 
    When a program that uses the Readline library starts up, Readline
 reads the init file and sets any variables and key bindings it contains.
@@ -1198,7 +1202,6 @@ File: readline.info,  Node: Commands For History,  Next: Commands For Text,  Pre
 
 ‘non-incremental-reverse-search-history (M-p)’
      Search backward starting at the current line and moving "up"
-
      through the history as necessary using a non-incremental search for
      a string supplied by the user.  The search string may match
      anywhere in a history line.
@@ -1208,6 +1211,20 @@ File: readline.info,  Node: Commands For History,  Next: Commands For Text,  Pre
      through the history as necessary using a non-incremental search for
      a string supplied by the user.  The search string may match
      anywhere in a history line.
+
+‘non-incremental-reverse-search-history-again ()’
+     Search backward starting at the current line and moving "up"
+     through the history as necessary using a non-incremental search for
+     the last non-incremental search string used.  If there is no
+     previous search string, this command returns an error.  The search
+     string may match anywhere in a history line.
+
+‘non-incremental-forward-search-history-again ()’
+     Search forward starting at the current line and moving "down"
+     through the history as necessary using a non-incremental search for
+     the last non-incremental search string used.  If there is no
+     previous search string, this command returns an error.  The search
+     string may match anywhere in a history line.
 
 ‘history-search-backward ()’
      Search backward through the history for the string of characters
@@ -1242,8 +1259,8 @@ File: readline.info,  Node: Commands For History,  Next: Commands For Text,  Pre
      previous command begin with word 0).  A negative argument inserts
      the Nth word from the end of the previous command.  Once the
      argument N is computed, this uses the history expansion facilities
-     to extract the Nth word, as if the ‘!N’ history expansion had been
-     specified.
+     to extract the Nth word, as if the ‘!!:N’ history expansion had
+     been specified.
 
 ‘yank-last-arg (M-. or M-_)’
      Insert last argument to the previous command (the last word of the
@@ -5019,7 +5036,7 @@ Function and Variable Index
 * export-completions ():                 Commands For Completion.
                                                               (line  38)
 * fetch-history ():                      Commands For History.
-                                                              (line 108)
+                                                              (line 121)
 * force-meta-prefix:                     Readline Init File Syntax.
                                                               (line 220)
 * forward-backward-delete-char ():       Commands For Text.   (line  23)
@@ -5030,15 +5047,15 @@ Function and Variable Index
 * history-preserve-point:                Readline Init File Syntax.
                                                               (line 233)
 * history-search-backward ():            Commands For History.
-                                                              (line  53)
+                                                              (line  66)
 * history-search-forward ():             Commands For History.
-                                                              (line  60)
+                                                              (line  73)
 * history-size:                          Readline Init File Syntax.
                                                               (line 239)
 * history-substring-search-backward ():  Commands For History.
-                                                              (line  67)
+                                                              (line  80)
 * history-substring-search-forward ():   Commands For History.
-                                                              (line  73)
+                                                              (line  86)
 * horizontal-scroll-mode:                Readline Init File Syntax.
                                                               (line 248)
 * input-meta:                            Readline Init File Syntax.
@@ -5077,11 +5094,15 @@ Function and Variable Index
                                                               (line  17)
 * next-screen-line ():                   Commands For Moving. (line  37)
 * non-incremental-forward-search-history (M-n): Commands For History.
-                                                              (line  47)
+                                                              (line  46)
+* non-incremental-forward-search-history-again (): Commands For History.
+                                                              (line  59)
 * non-incremental-reverse-search-history (M-p): Commands For History.
                                                               (line  40)
+* non-incremental-reverse-search-history-again (): Commands For History.
+                                                              (line  52)
 * operate-and-get-next (C-o):            Commands For History.
-                                                              (line 101)
+                                                              (line 114)
 * output-meta:                           Readline Init File Syntax.
                                                               (line 326)
 * overwrite-mode ():                     Commands For Text.   (line  73)
@@ -5441,67 +5462,67 @@ Function and Variable Index
 * yank (C-y):                            Commands For Killing.
                                                               (line  63)
 * yank-last-arg (M-. or M-_):            Commands For History.
-                                                              (line  89)
+                                                              (line 102)
 * yank-nth-arg (M-C-y):                  Commands For History.
-                                                              (line  79)
+                                                              (line  92)
 * yank-pop (M-y):                        Commands For Killing.
                                                               (line  66)
 
 
 Tag Table:
-Node: Top862
-Node: Command Line Editing1587
-Node: Introduction and Notation2239
-Node: Readline Interaction4595
-Node: Readline Bare Essentials5787
-Node: Readline Movement Commands7599
-Node: Readline Killing Commands8599
-Node: Readline Arguments10626
-Node: Searching11720
-Node: Readline Init File13933
-Node: Readline Init File Syntax15130
-Node: Conditional Init Constructs41730
-Node: Sample Init File46119
-Node: Bindable Readline Commands49243
-Node: Commands For Moving50627
-Node: Commands For History52794
-Node: Commands For Text58137
-Node: Commands For Killing61982
-Node: Numeric Arguments64438
-Node: Commands For Completion65594
-Node: Keyboard Macros68877
-Node: Miscellaneous Commands69582
-Node: Readline vi Mode73913
-Node: Programming with GNU Readline75810
-Node: Basic Behavior76796
-Node: Custom Functions80857
-Node: Readline Typedefs82379
-Node: Function Writing84265
-Node: Readline Variables85571
-Node: Readline Convenience Functions100525
-Node: Function Naming101601
-Node: Keymaps102932
-Node: Binding Keys106093
-Node: Associating Function Names and Bindings110918
-Node: Allowing Undoing114748
-Node: Redisplay117498
-Node: Modifying Text121800
-Node: Character Input123339
-Node: Terminal Management126496
-Node: Utility Functions128383
-Node: Miscellaneous Functions131493
-Node: Alternate Interface135383
-Node: A Readline Example138278
-Node: Alternate Interface Example140196
-Node: Readline Signal Handling143815
-Node: Custom Completers153365
-Node: How Completing Works154085
-Node: Completion Functions157461
-Node: Completion Variables161280
-Node: A Short Completion Example179598
-Node: GNU Free Documentation License192267
-Node: Concept Index217444
-Node: Function and Variable Index218965
+Node: Top859
+Node: Command Line Editing1584
+Node: Introduction and Notation2236
+Node: Readline Interaction4592
+Node: Readline Bare Essentials5784
+Node: Readline Movement Commands7596
+Node: Readline Killing Commands8596
+Node: Readline Arguments10623
+Node: Searching11717
+Node: Readline Init File13930
+Node: Readline Init File Syntax15393
+Node: Conditional Init Constructs41993
+Node: Sample Init File46382
+Node: Bindable Readline Commands49506
+Node: Commands For Moving50890
+Node: Commands For History53057
+Node: Commands For Text59166
+Node: Commands For Killing63011
+Node: Numeric Arguments65467
+Node: Commands For Completion66623
+Node: Keyboard Macros69906
+Node: Miscellaneous Commands70611
+Node: Readline vi Mode74942
+Node: Programming with GNU Readline76839
+Node: Basic Behavior77825
+Node: Custom Functions81886
+Node: Readline Typedefs83408
+Node: Function Writing85294
+Node: Readline Variables86600
+Node: Readline Convenience Functions101554
+Node: Function Naming102630
+Node: Keymaps103961
+Node: Binding Keys107122
+Node: Associating Function Names and Bindings111947
+Node: Allowing Undoing115777
+Node: Redisplay118527
+Node: Modifying Text122829
+Node: Character Input124368
+Node: Terminal Management127525
+Node: Utility Functions129412
+Node: Miscellaneous Functions132522
+Node: Alternate Interface136412
+Node: A Readline Example139307
+Node: Alternate Interface Example141225
+Node: Readline Signal Handling144844
+Node: Custom Completers154394
+Node: How Completing Works155114
+Node: Completion Functions158490
+Node: Completion Variables162309
+Node: A Short Completion Example180627
+Node: GNU Free Documentation License193296
+Node: Concept Index218473
+Node: Function and Variable Index219994
 
 End Tag Table
 

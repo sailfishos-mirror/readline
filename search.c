@@ -266,10 +266,12 @@ _rl_nsearch_init (int dir, int pchar)
 int
 _rl_nsearch_cleanup (_rl_search_cxt *cxt, int r)
 {
-  _rl_scxt_dispose (cxt, 0);
-  _rl_nscxt = 0;
-
   RL_UNSETSTATE(RL_STATE_NSEARCH);
+  if (cxt == 0)
+    return (r != 0);
+
+  _rl_nscxt = 0;
+  _rl_scxt_dispose (cxt, 0);
 
   return (r != 1);
 }

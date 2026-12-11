@@ -79,6 +79,8 @@ static rl_command_func_t *_rl_function_of_keyseq_internal (const char *, size_t,
 
 static char *_rl_read_file (char *, size_t *);
 static int _rl_read_init_file (const char *, int);
+static char *_rl_xdg_init_file (void);
+
 static int glean_key_from_name (char *);
 
 static int find_boolean_var (const char *);
@@ -116,6 +118,15 @@ static int _rl_force_meta_prefix = 0;
 
 #define OPSTART(c)	((c) == '=' || (c) == '!' || (c) == '<' || (c) == '>')
 #define CMPSTART(c)	((c) == '=' || (c) == '!')
+
+#if defined (_WIN32) && !defined (__CYGWIN__)
+#  define ISDIRSEP(c)   ((c) == '/' || (c) == '\\')
+#  define ABSPATH(x)    (((x)[0] && ISALPHA((unsigned char)(x)[0]) && (x)[1] == ':' && ISDIRSEP((x)[2])) || ISDIRSEP((x)[0]))
+#  define RELPATH(x)    (ABSPATH(x) == 0)
+#else /* __CYGWIN__ */
+#  define ABSPATH(x)    ((x)[0] == '/')
+#  define RELPATH(x)    ((x)[0] != '/')
+#endif /* __CYGWIN__ */
 
 /* **************************************************************** */
 /*								    */
@@ -1035,17 +1046,46 @@ rl_re_read_init_file (int count, int ignore)
   return r;
 }
 
+#if XDG_STARTUP_FILE_SUPPORT
+/* Return a newly-allocated string naming the user-specific init file
+   under the XDG base directory for configuration files.  This is
+   $XDG_CONFIG_HOME/readline/inputrc, or ~/.config/readline/inputrc if
+   XDG_CONFIG_HOME is unset or is not an absolute file name.  The XDG Base
+   Directory Specification requires relative file names to be ignored. */
+static char *
+_rl_xdg_init_file (void)
+{
+  const char *config_home;
+  char *ret;
+
+  config_home = sh_get_env_value ("XDG_CONFIG_HOME");
+  if (config_home == 0 || RELPATH (config_home))
+    config_home = XDG_CONFIG_HOME_DEFAULT;
+
+  ret = (char *)xmalloc (strlen (config_home) + strlen (XDG_INPUTRC) + 2);
+  sprintf (ret, "%s/%s", config_home, XDG_INPUTRC);
+  return ret;
+}
+#endif
+
 /* Do key bindings from a file.  If FILENAME is NULL it defaults
    to the first non-null filename from this list:
      1. the filename used for the previous call
      2. the value of the shell variable `INPUTRC'
      3. ~/.inputrc
-     4. /etc/inputrc
+     4. $XDG_CONFIG_HOME/readline/inputrc, or ~/.config/readline/inputrc
+	if XDG_CONFIG_HOME is unset or is not an absolute file name
+     5. /etc/inputrc
    If the file existed and could be opened and read, 0 is returned,
    otherwise errno is returned. */
 int
 rl_read_init_file (const char *filename)
 {
+#if XDG_STARTUP_FILE_SUPPORT
+  char *xdg_filename;
+  int r;
+#endif
+
   /* Default the filename. */
   if (filename == 0)
     filename = last_readline_init_file;
@@ -1053,10 +1093,20 @@ rl_read_init_file (const char *filename)
     filename = sh_get_env_value ("INPUTRC");
   if (filename == 0 || *filename == 0)
     {
+      /* Try to read DEFAULT_INPUTRC and then the XDG init file; fall back to
+	 SYS_INPUTRC if neither can be read. */
       filename = DEFAULT_INPUTRC;
-      /* Try to read DEFAULT_INPUTRC; fall back to SYS_INPUTRC on failure */
       if (_rl_read_init_file (filename, 0) == 0)
 	return 0;
+
+#if XDG_STARTUP_FILE_SUPPORT
+      xdg_filename = _rl_xdg_init_file ();
+      r = _rl_read_init_file (xdg_filename, 0);
+      xfree (xdg_filename);
+      if (r == 0)
+	return 0;
+#endif
+
       filename = SYS_INPUTRC;
     }
 

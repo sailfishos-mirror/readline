@@ -42,6 +42,23 @@
 /* The next-to-last-ditch effort file name for a user-specific init file. */
 #define DEFAULT_INPUTRC "~/.inputrc"
 
+/* Define to 1 if you want support for the XDG startup file hierarchy using
+   "readline" as the package name. */
+#if !defined (XDG_STARTUP_FILE_SUPPORT)
+#define XDG_STARTUP_FILE_SUPPORT 1
+#endif
+
+#if !defined (XDG_CONFIG_HOME_DEFAULT)
+/* The XDG base directory for configuration files if $XDG_CONFIG_HOME is
+   unset or is not an absolute file name. */
+#define XDG_CONFIG_HOME_DEFAULT "~/.config"
+#endif
+
+/* The name of the user-specific init file relative to the XDG base
+   directory for configuration files. Readline tries this file if it
+   cannot read DEFAULT_INPUTRC. */
+#define XDG_INPUTRC "readline/inputrc"
+
 /* The ultimate last-ditch filename for an init file -- system-wide. */
 #define SYS_INPUTRC "/etc/inputrc"
 
